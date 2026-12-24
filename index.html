@@ -69,7 +69,7 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <p><b>Customer Care:</b> <span id="ccShow">నంబర్ తర్వాత పెట్టవచ్చు</span></p>
 <a class="btn teal" id="callBtn" href="#">📞 కాల్ చేయండి</a>
 <a class="btn green" id="waBtn2" href="#">WhatsApp</a>
-<a class="btn blue" id="fbBtn" href="#">Facebook</a>
+<a class="btn blue" id="fbBtn" href="#">【entity-Facebook¦canonical_name=Facebook】</a>
 <a class="btn" id="mailBtn" href="#">✉ Email</a>
 </div></section>
 
@@ -77,17 +77,17 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <input id="aName" placeholder="Business Name">
 <input id="aCC" placeholder="Customer Care Mobile Number (10 digits)" type="tel">
 <input id="aEmail" placeholder="Email">
-<input id="aFB" placeholder="Facebook Link">
+<input id="aFB" placeholder="【entity-Facebook¦canonical_name=Facebook】 Link">
 <input id="aYT" placeholder="YouTube Link">
 <textarea id="aAbout" placeholder="About / మా గురించి"></textarea>
 <label><b>📷 ఫొటోలు యాడ్ చేయండి</b></label>
 <input id="aPhotos" type="file" accept="image/*" multiple onchange="addPhotos(this)">
-<button class="btn" style="background:#c0392b;color:#fff" onclick="clearPhotos()">ఫొటోలు అన్నీ తీసేయండి</button>
+<button class="btn" style="background:#c0392b;color:#fff" onclick="clearMedia('photo')">ఫొటోలు అన్నీ తీసేయండి</button>
 <label><b>🎥 వీడియోలు యాడ్ చేయండి</b></label>
 <input id="aVideos" type="file" accept="video/*" multiple onchange="addVideos(this)">
-<button class="btn" style="background:#c0392b;color:#fff" onclick="clearVideos()">వీడియోలు అన్నీ తీసేయండి</button>
+<button class="btn" style="background:#c0392b;color:#fff" onclick="clearMedia('video')">వీడియోలు అన్నీ తీసేయండి</button>
 <button class="btn teal" onclick="saveAdmin()">సేవ్ చేయండి / Save</button>
-<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది. చిన్న వీడియో మాత్రమే పెట్టండి అండీ.</p>
+<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది అండీ.</p>
 </section>
 
 <footer><b id="bizName3">Sowkyatha Enterprises</b><br><br>
@@ -95,6 +95,7 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 
 <script>
 let S=JSON.parse(localStorage.getItem('sowkyatha')||'{}');
+let PH=[],VD=[],DB=null;
 function apply(){
  let name=S.name||'Sowkyatha Enterprises';
  bizName.textContent=name;bizName2.textContent=name;bizName3.textContent=name;document.title=name;
@@ -114,7 +115,7 @@ function openAdmin(){
  else alert('పాస్‌వర్డ్ తప్పు అండీ');
 }
 function saveAdmin(){
- S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value,photos:S.photos||[],videos:S.videos||[]};
+ S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value};
  localStorage.setItem('sowkyatha',JSON.stringify(S));apply();
  alert('సేవ్ అయింది అండీ ✅');
 }
@@ -129,9 +130,34 @@ function sendForm(type,p,mode){
  if(mode==='wa')location.href='https://wa.me/91'+cc+'?text='+encodeURIComponent(msg);
  else location.href='sms:+91'+cc+'?&body='+encodeURIComponent(msg);
 }
+function openDB(cb){
+ let r=indexedDB.open('sowkyathaMedia',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('media',{keyPath:'id',autoIncrement:true});
+ r.onsuccess=()=>{DB=r.result;cb&&cb();};
+}
+function loadMedia(){
+ let tx=DB.transaction('media').objectStore('media').getAll();
+ tx.onsuccess=()=>{
+  PH=tx.result.filter(x=>x.type==='photo');
+  VD=tx.result.filter(x=>x.type==='video');
+  renderPhotos();renderVideos();
+ };
+}
+function saveMedia(type,blob,done){
+ let tx=DB.transaction('media','readwrite');
+ tx.objectStore('media').add({type:type,blob:blob});
+ tx.oncomplete=()=>{loadMedia();done&&done();};
+ tx.onerror=()=>alert('సేవ్ కాలేదు అండీ, మళ్ళీ చూడండి');
+}
+function clearMedia(type){
+ if(!confirm('అన్నీ తీసేయాలా అండీ?'))return;
+ let list=type==='photo'?PH:VD;
+ let tx=DB.transaction('media','readwrite'),st=tx.objectStore('media');
+ list.forEach(x=>st.delete(x.id));
+ tx.oncomplete=loadMedia;
+}
 function renderPhotos(){
- let ph=S.photos||[];
- photoGrid.innerHTML=ph.length?ph.map(x=>'<div class="card" style="padding:8px"><img src="'+x+'" style="width:100%;height:220px;object-fit:cover;border-radius:12px"></div>').join('')
+ photoGrid.innerHTML=PH.length?PH.map(x=>'<div class="card" style="padding:8px"><img src="'+URL.createObjectURL(x.blob)+'" style="width:100%;height:220px;object-fit:cover;border-radius:12px"></div>').join('')
  :'<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>';
 }
 function addPhotos(inp){
@@ -141,33 +167,19 @@ function addPhotos(inp){
    let c=document.createElement('canvas'),sc=Math.min(1,900/img.width);
    c.width=img.width*sc;c.height=img.height*sc;
    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   S.photos=S.photos||[];S.photos.push(c.toDataURL('image/jpeg',.72));
-   try{localStorage.setItem('sowkyatha',JSON.stringify(S));renderPhotos();alert('ఫొటో యాడ్ అయింది అండీ ✅');}
-   catch(e){alert('ఫొటోలు ఎక్కువ అయ్యాయి అండీ, కొన్ని తీసేయండి');}
+   c.toBlob(b=>saveMedia('photo',b,()=>alert('ఫొటో యాడ్ అయింది అండీ ✅')),'image/jpeg',.72);
   };img.src=url;
  });
 }
-function clearPhotos(){
- if(confirm('ఫొటోలు అన్నీ తీసేయాలా అండీ?')){S.photos=[];localStorage.setItem('sowkyatha',JSON.stringify(S));renderPhotos();}
-}
 function renderVideos(){
- let vd=S.videos||[];
- videoGrid.innerHTML=vd.length?vd.map(x=>'<div class="card" style="padding:8px"><video src="'+x+'" controls playsinline style="width:100%;height:220px;object-fit:cover;border-radius:12px;background:#000"></video></div>').join('')
+ videoGrid.innerHTML=VD.length?VD.map(x=>'<div class="card" style="padding:8px"><video src="'+URL.createObjectURL(x.blob)+'" controls playsinline preload="metadata" style="width:100%;height:220px;object-fit:cover;border-radius:12px;background:#000"></video></div>').join('')
  :'<div class="card" style="font-size:60px">🎥<p class="small">మీ వీడియో ఇక్కడ</p></div><div class="card" style="font-size:60px">🎥<p class="small">మీ వీడియో ఇక్కడ</p></div>';
 }
 function addVideos(inp){
  [...inp.files].forEach(f=>{
-  if(f.size>3000000){alert('వీడియో పెద్దది అండీ, చిన్న వీడియో పెట్టండి లేదా YouTube లో పెట్టండి');return;}
-  let r=new FileReader();
-  r.onload=()=>{
-   S.videos=S.videos||[];S.videos.push(r.result);
-   try{localStorage.setItem('sowkyatha',JSON.stringify(S));renderVideos();alert('వీడియో యాడ్ అయింది అండీ ✅');}
-   catch(e){S.videos.pop();alert('వీడియో సేవ్ కాలేదు అండీ, ఇంకా చిన్న వీడియో పెట్టండి');}
-  };r.readAsDataURL(f);
+  alert('వీడియో సేవ్ అవుతుంది అండీ, కొంచెం ఆగండి...');
+  saveMedia('video',f,()=>alert('వీడియో యాడ్ అయింది అండీ ✅'));
  });
 }
-function clearVideos(){
- if(confirm('వీడియోలు అన్నీ తీసేయాలా అండీ?')){S.videos=[];localStorage.setItem('sowkyatha',JSON.stringify(S));renderVideos();}
-}
-apply();renderPhotos();renderVideos();
+apply();openDB(loadMedia);
 </script></body></html>
