@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sowkyatha Enterprises</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f4f8fb;color:#123}
+header{background:#073b6e;color:#fff;padding:14px;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px}nav a{color:#fff;text-decoration:none;margin-left:10px;font-size:14px}
+.hero{background:linear-gradient(135deg,#073b6e,#0aa6a6);color:#fff;text-align:center;padding:55px 18px}
+.hero h1{font-size:38px;margin:8px}.hero p{font-size:18px}
+.btn{display:inline-block;background:#fff;color:#073b6e;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px;border:0;font-size:16px;cursor:pointer}
+.green{background:#25d366;color:#fff}.blue{background:#073b6e;color:#fff}.teal{background:#0aa6a6;color:#fff}
+section{padding:32px 16px;max-width:1000px;margin:auto}h2{text-align:center;color:#073b6e}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#fff;padding:22px;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0002}
+input,textarea,select{width:100%;padding:14px;margin:7px 0;border:1px solid #bbb;border-radius:10px;font-size:16px}
+.form{background:#fff;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0002}
+footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
+#admin{display:none;background:#fff8e6;border:2px solid #0aa6a6}
+.small{font-size:13px;color:#555}
+</style></head><body>
+<header><b id="bizName">Sowkyatha Enterprises</b><nav>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#new">కొత్త కనెక్షన్</a><a href="#complaint">సర్వీస్</a><a href="#contact">Contact</a></nav></header>
+<div class="hero" id="home"><div style="font-size:55px">🏢</div>
+<h1 id="bizName2">Sowkyatha Enterprises</h1>
+<p>Trust • Quality • Service<br>నమ్మకం • నాణ్యత • సేవ</p>
+<a class="btn" href="#new">కొత్త కనెక్షన్</a>
+<a class="btn" href="#complaint">సర్వీస్</a>
+<a class="btn green" id="waBtn" href="#">WhatsApp</a></div>
+<section><h2>మా గురించి / About Us</h2>
+<p id="about" style="text-align:center;font-size:17px">Sowkyatha Enterprises మీకు నమ్మకమైన సేవ అందిస్తుంది. కొత్త కనెక్షన్ కోసం, పాత కస్టమర్ల పని కోసం మమ్మల్ని సంప్రదించండి.</p></section>
+<section id="services"><h2>మా సేవలు / Our Services</h2><div class="cards">
+<div class="card">✅<h3>Quality Service</h3><p>నాణ్యమైన సేవ</p></div>
+<div class="card">🤝<h3>Trusted Work</h3><p>నమ్మకమైన పని</p></div>
+<div class="card">📞<h3>Customer Support</h3><p>కస్టమర్ సపోర్ట్</p></div>
+<div class="card">🏢<h3>Business Solutions</h3><p>బిజినెస్ సొల్యూషన్స్</p></div>
+</div></section>
+<section><h2>ఫోటోలు / Photos</h2><div class="cards">
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+</div></section>
+<section><h2>వీడియోలు / Videos</h2><div style="text-align:center">
+<a class="btn" style="background:red;color:#fff" id="ytBtn" href="#">▶ YouTube లో చూడండి</a></div></section>
+<section id="new"><h2>కొత్త కనెక్షన్ / New Connection</h2><div class="form">
+<input id="nName" placeholder="మీ పేరు / Your Name">
+<input id="nPhone" placeholder="ఫోన్ నంబర్ / Phone Number" type="tel">
+<textarea id="nAddr" placeholder="అడ్రస్ / Address"></textarea>
+<textarea id="nWork" placeholder="ఏ పని / కనెక్షన్ కావాలి?"></textarea>
+<button class="btn green" onclick="sendForm('కొత్త కనెక్షన్','n','wa')">🟢 వాట్సాప్‌లో పంపండి</button>
+<button class="btn blue" onclick="sendForm('కొత్త కనెక్షన్','n','sms')">💬 SMS పంపండి</button>
+</div></section>
+<section id="complaint"><h2>సర్వీస్ / Service</h2><div class="form">
+<input id="cName" placeholder="మీ పేరు / Your Name">
+<input id="cPhone" placeholder="ఫోన్ నంబర్ / Phone Number" type="tel">
+<select id="cOld"><option>పాత కస్టమరా? / Old Customer?</option><option>అవును / Yes</option><option>కాదు / No</option></select>
+<textarea id="cWork" placeholder="సర్వీస్ లేదా మళ్ళీ కావాల్సిన పని రాయండి"></textarea>
+<button class="btn green" onclick="sendForm('సర్వీస్','c','wa')">🟢 వాట్సాప్‌లో పంపండి</button>
+<button class="btn blue" onclick="sendForm('సర్వీస్','c','sms')">💬 SMS పంపండి</button>
+</div></section>
+<section id="contact"><h2>సంప్రదించండి / Contact</h2><div style="text-align:center">
+<p><b>Customer Care:</b> <span id="ccShow">నంబర్ తర్వాత పెట్టవచ్చు</span></p>
+<a class="btn teal" id="callBtn" href="#">📞 కాల్ చేయండి</a>
+<a class="btn green" id="waBtn2" href="#">WhatsApp</a>
+<a class="btn blue" id="fbBtn" href="#">Facebook</a>
+<a class="btn" id="mailBtn" href="#">✉ Email</a>
+</div></section>
+<section id="admin"><h2>Admin - కోడ్ లేకుండా మార్చుకోండి</h2>
+<input id="aName" placeholder="Business Name">
+<input id="aCC" placeholder="Customer Care Mobile Number (10 digits)" type="tel">
+<input id="aEmail" placeholder="Email">
+<input id="aFB" placeholder="Facebook Link">
+<input id="aYT" placeholder="YouTube Link">
+<textarea id="aAbout" placeholder="About / మా గురించి"></textarea>
+<button class="btn teal" onclick="saveAdmin()">సేవ్ చేయండి / Save</button>
+<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది.</p>
+</section>
+<footer><b id="bizName3">Sowkyatha Enterprises</b><br><br>
+<button class="btn" onclick="openAdmin()">Admin</button></footer>
+<script>
+let S=JSON.parse(localStorage.getItem('sowkyatha')||'{}');
+function apply(){
+ let name=S.name||'Sowkyatha Enterprises';
+ bizName.textContent=name;bizName2.textContent=name;bizName3.textContent=name;document.title=name;
+ if(S.about)about.textContent=S.about;
+ let cc=(S.cc||'').replace(/\D/g,'').slice(-10);
+ ccShow.textContent=cc||'నంబర్ తర్వాత పెట్టవచ్చు';
+ callBtn.href=cc?'tel:+91'+cc:'#';
+ waBtn.href=waBtn2.href=cc?'https://wa.me/91'+cc:'#';
+ fbBtn.href=S.fb||'#';ytBtn.href=S.yt||'#';
+ mailBtn.href=S.email?'mailto:'+S.email:'#';
+ aName.value=S.name||'';aCC.value=S.cc||'';aEmail.value=S.email||'';
+ aFB.value=S.fb||'';aYT.value=S.yt||'';aAbout.value=S.about||'';
+}
+function openAdmin(){
+ let p=prompt('Admin Password వేయండి');
+ if(p==='sowkyatha123'){admin.style.display='block';admin.scrollIntoView();}
+ else alert('పాస్‌వర్డ్ తప్పు అండీ');
+}
+function saveAdmin(){
+ S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value};
+ localStorage.setItem('sowkyatha',JSON.stringify(S));apply();
+ alert('సేవ్ అయింది అండీ ✅');
+}
+function sendForm(type,p,mode){
+ let cc=(S.cc||'').replace(/\D/g,'').slice(-10);
+ if(!cc){alert('ముందు Admin లో Customer Care నంబర్ పెట్టండి అండీ');return;}
+ let name=document.getElementById(p+'Name').value;
+ let phone=document.getElementById(p+'Phone').value;
+ let extra=p==='n'?document.getElementById('nAddr').value+'\nపని: '+document.getElementById('nWork').value
+   :document.getElementById('cOld').value+'\nవివరాలు: '+document.getElementById('cWork').value;
+ let msg='Sowkyatha Enterprises\n'+type+'\nపేరు: '+name+'\nఫోన్: '+phone+'\n'+extra;
+ if(mode==='wa')location.href='https://wa.me/91'+cc+'?text='+encodeURIComponent(msg);
+ else location.href='sms:+91'+cc+'?&body='+encodeURIComponent(msg);
+}
+apply();
+</script></body></html>
