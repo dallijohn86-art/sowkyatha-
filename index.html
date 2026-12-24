@@ -42,7 +42,9 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <section id="photos"><h2>ఫోటోలు / Photos</h2><div class="cards" id="photoGrid"></div>
 <p class="small" style="text-align:center">ఫొటోలు Admin లో యాడ్ చేయండి అండీ</p></section>
 
-<section><h2>వీడియోలు / Videos</h2><div style="text-align:center">
+<section id="videos"><h2>వీడియోలు / Videos</h2><div class="cards" id="videoGrid"></div>
+<p class="small" style="text-align:center">వీడియోలు Admin లో యాడ్ చేయండి అండీ</p>
+<div style="text-align:center">
 <a class="btn" style="background:red;color:#fff" id="ytBtn" href="#">▶ YouTube లో చూడండి</a></div></section>
 
 <section id="new"><h2>కొత్త కనెక్షన్ / New Connection</h2><div class="form">
@@ -81,8 +83,11 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <label><b>📷 ఫొటోలు యాడ్ చేయండి</b></label>
 <input id="aPhotos" type="file" accept="image/*" multiple onchange="addPhotos(this)">
 <button class="btn" style="background:#c0392b;color:#fff" onclick="clearPhotos()">ఫొటోలు అన్నీ తీసేయండి</button>
+<label><b>🎥 వీడియోలు యాడ్ చేయండి</b></label>
+<input id="aVideos" type="file" accept="video/*" multiple onchange="addVideos(this)">
+<button class="btn" style="background:#c0392b;color:#fff" onclick="clearVideos()">వీడియోలు అన్నీ తీసేయండి</button>
 <button class="btn teal" onclick="saveAdmin()">సేవ్ చేయండి / Save</button>
-<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది. అందరికీ కనిపించాలంటే తర్వాత కోడ్‌లో నంబర్ పెట్టాలి.</p>
+<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది. చిన్న వీడియో మాత్రమే పెట్టండి అండీ.</p>
 </section>
 
 <footer><b id="bizName3">Sowkyatha Enterprises</b><br><br>
@@ -109,7 +114,7 @@ function openAdmin(){
  else alert('పాస్‌వర్డ్ తప్పు అండీ');
 }
 function saveAdmin(){
- S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value,photos:S.photos||[]};
+ S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value,photos:S.photos||[],videos:S.videos||[]};
  localStorage.setItem('sowkyatha',JSON.stringify(S));apply();
  alert('సేవ్ అయింది అండీ ✅');
 }
@@ -127,7 +132,7 @@ function sendForm(type,p,mode){
 function renderPhotos(){
  let ph=S.photos||[];
  photoGrid.innerHTML=ph.length?ph.map(x=>'<div class="card" style="padding:8px"><img src="'+x+'" style="width:100%;height:220px;object-fit:cover;border-radius:12px"></div>').join('')
- :'<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>';
+ :'<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>';
 }
 function addPhotos(inp){
  [...inp.files].forEach(f=>{
@@ -145,5 +150,24 @@ function addPhotos(inp){
 function clearPhotos(){
  if(confirm('ఫొటోలు అన్నీ తీసేయాలా అండీ?')){S.photos=[];localStorage.setItem('sowkyatha',JSON.stringify(S));renderPhotos();}
 }
-apply();renderPhotos();
+function renderVideos(){
+ let vd=S.videos||[];
+ videoGrid.innerHTML=vd.length?vd.map(x=>'<div class="card" style="padding:8px"><video src="'+x+'" controls playsinline style="width:100%;height:220px;object-fit:cover;border-radius:12px;background:#000"></video></div>').join('')
+ :'<div class="card" style="font-size:60px">🎥<p class="small">మీ వీడియో ఇక్కడ</p></div><div class="card" style="font-size:60px">🎥<p class="small">మీ వీడియో ఇక్కడ</p></div>';
+}
+function addVideos(inp){
+ [...inp.files].forEach(f=>{
+  if(f.size>3000000){alert('వీడియో పెద్దది అండీ, చిన్న వీడియో పెట్టండి లేదా YouTube లో పెట్టండి');return;}
+  let r=new FileReader();
+  r.onload=()=>{
+   S.videos=S.videos||[];S.videos.push(r.result);
+   try{localStorage.setItem('sowkyatha',JSON.stringify(S));renderVideos();alert('వీడియో యాడ్ అయింది అండీ ✅');}
+   catch(e){S.videos.pop();alert('వీడియో సేవ్ కాలేదు అండీ, ఇంకా చిన్న వీడియో పెట్టండి');}
+  };r.readAsDataURL(f);
+ });
+}
+function clearVideos(){
+ if(confirm('వీడియోలు అన్నీ తీసేయాలా అండీ?')){S.videos=[];localStorage.setItem('sowkyatha',JSON.stringify(S));renderVideos();}
+}
+apply();renderPhotos();renderVideos();
 </script></body></html>
