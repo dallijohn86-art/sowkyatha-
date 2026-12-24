@@ -11,8 +11,8 @@ header b{font-size:20px}nav a{color:#fff;text-decoration:none;margin-left:10px;f
 .btn{display:inline-block;background:#fff;color:#073b6e;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px;border:0;font-size:16px;cursor:pointer}
 .green{background:#25d366;color:#fff}.blue{background:#073b6e;color:#fff}.teal{background:#0aa6a6;color:#fff}
 section{padding:32px 16px;max-width:1000px;margin:auto}h2{text-align:center;color:#073b6e}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.card{background:#fff;padding:22px;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0002}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card h3{font-size:16px;margin:8px 0}.card a{color:#123;text-decoration:none}
+.card{background:#fff;padding:16px 8px;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0002}
 input,textarea,select{width:100%;padding:14px;margin:7px 0;border:1px solid #bbb;border-radius:10px;font-size:16px}
 .form{background:#fff;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0002}
 footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
@@ -20,25 +20,34 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 .small{font-size:13px;color:#555}
 </style></head><body>
 <header><b id="bizName">Sowkyatha Enterprises</b><nav>
-<a href="#home">Home</a><a href="#services">Services</a><a href="#new">కొత్త కనెక్షన్</a><a href="#complaint">సర్వీస్</a><a href="#contact">Contact</a></nav></header>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#new">కొత్త కనెక్షన్</a><a href="#complaint">కంప్లైంట్</a><a href="#contact">Contact</a></nav></header>
+
 <div class="hero" id="home"><div style="font-size:55px">🏢</div>
 <h1 id="bizName2">Sowkyatha Enterprises</h1>
 <p>Trust • Quality • Service<br>నమ్మకం • నాణ్యత • సేవ</p>
 <a class="btn" href="#new">కొత్త కనెక్షన్</a>
-<a class="btn" href="#complaint">సర్వీస్</a>
+<a class="btn" href="#complaint">కంప్లైంట్ బాక్స్</a>
 <a class="btn green" id="waBtn" href="#">WhatsApp</a></div>
+
 <section><h2>మా గురించి / About Us</h2>
 <p id="about" style="text-align:center;font-size:17px">Sowkyatha Enterprises మీకు నమ్మకమైన సేవ అందిస్తుంది. కొత్త కనెక్షన్ కోసం, పాత కస్టమర్ల పని కోసం మమ్మల్ని సంప్రదించండి.</p></section>
+
 <section id="services"><h2>మా సేవలు / Our Services</h2><div class="cards">
-<div class="card">✅<h3>Quality Service</h3><p>నాణ్యమైన సేవ</p></div>
-<div class="card">🤝<h3>Trusted Work</h3><p>నమ్మకమైన పని</p></div>
-<div class="card">📞<h3>Customer Support</h3><p>కస్టమర్ సపోర్ట్</p></div>
-<div class="card">🏢<h3>Business Solutions</h3><p>బిజినెస్ సొల్యూషన్స్</p></div>
+<div class="card"><a href="#new">🆕<h3>కొత్త కనెక్షన్</h3><p>New Connection</p></a></div>
+<div class="card"><a href="#complaint">🛠️<h3>సర్వీస్</h3><p>Service</p></a></div>
+<div class="card"><a href="#contact">📞<h3>కాల్ / WhatsApp</h3><p>సంప్రదించండి</p></a></div>
+<div class="card"><a href="#photos">📷<h3>ఫొటోలు</h3><p>Photos / Videos</p></a></div>
 </div></section>
-<section><h2>ఫోటోలు / Photos</h2><div class="cards" id="photoGrid"></div>
-<p class="small" style="text-align:center">ఫొటోలు Admin లో యాడ్ చేయండి అండీ</p></section>
+
+<section id="photos"><h2>ఫోటోలు / Photos</h2><div class="cards">
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>
+</div></section>
+
 <section><h2>వీడియోలు / Videos</h2><div style="text-align:center">
 <a class="btn" style="background:red;color:#fff" id="ytBtn" href="#">▶ YouTube లో చూడండి</a></div></section>
+
 <section id="new"><h2>కొత్త కనెక్షన్ / New Connection</h2><div class="form">
 <input id="nName" placeholder="మీ పేరు / Your Name">
 <input id="nPhone" placeholder="ఫోన్ నంబర్ / Phone Number" type="tel">
@@ -47,14 +56,16 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <button class="btn green" onclick="sendForm('కొత్త కనెక్షన్','n','wa')">🟢 వాట్సాప్‌లో పంపండి</button>
 <button class="btn blue" onclick="sendForm('కొత్త కనెక్షన్','n','sms')">💬 SMS పంపండి</button>
 </div></section>
-<section id="complaint"><h2>సర్వీస్ / Service</h2><div class="form">
+
+<section id="complaint"><h2>కంప్లైంట్ బాక్స్ / Complaint Box</h2><div class="form">
 <input id="cName" placeholder="మీ పేరు / Your Name">
 <input id="cPhone" placeholder="ఫోన్ నంబర్ / Phone Number" type="tel">
 <select id="cOld"><option>పాత కస్టమరా? / Old Customer?</option><option>అవును / Yes</option><option>కాదు / No</option></select>
-<textarea id="cWork" placeholder="సర్వీస్ లేదా మళ్ళీ కావాల్సిన పని రాయండి"></textarea>
-<button class="btn green" onclick="sendForm('సర్వీస్','c','wa')">🟢 వాట్సాప్‌లో పంపండి</button>
-<button class="btn blue" onclick="sendForm('సర్వీస్','c','sms')">💬 SMS పంపండి</button>
+<textarea id="cWork" placeholder="కంప్లైంట్ లేదా మళ్ళీ కావాల్సిన పని రాయండి"></textarea>
+<button class="btn green" onclick="sendForm('కంప్లైంట్','c','wa')">🟢 వాట్సాప్‌లో పంపండి</button>
+<button class="btn blue" onclick="sendForm('కంప్లైంట్','c','sms')">💬 SMS పంపండి</button>
 </div></section>
+
 <section id="contact"><h2>సంప్రదించండి / Contact</h2><div style="text-align:center">
 <p><b>Customer Care:</b> <span id="ccShow">నంబర్ తర్వాత పెట్టవచ్చు</span></p>
 <a class="btn teal" id="callBtn" href="#">📞 కాల్ చేయండి</a>
@@ -62,6 +73,7 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <a class="btn blue" id="fbBtn" href="#">Facebook</a>
 <a class="btn" id="mailBtn" href="#">✉ Email</a>
 </div></section>
+
 <section id="admin"><h2>Admin - కోడ్ లేకుండా మార్చుకోండి</h2>
 <input id="aName" placeholder="Business Name">
 <input id="aCC" placeholder="Customer Care Mobile Number (10 digits)" type="tel">
@@ -69,14 +81,13 @@ footer{background:#073b6e;color:#fff;text-align:center;padding:25px}
 <input id="aFB" placeholder="Facebook Link">
 <input id="aYT" placeholder="YouTube Link">
 <textarea id="aAbout" placeholder="About / మా గురించి"></textarea>
-<label><b>📷 ఫొటోలు యాడ్ చేయండి</b></label>
-<input id="aPhotos" type="file" accept="image/*" multiple onchange="addPhotos(this)">
-<button class="btn" style="background:#c0392b;color:#fff" onclick="clearPhotos()">ఫొటోలు అన్నీ తీసేయండి</button>
 <button class="btn teal" onclick="saveAdmin()">సేవ్ చేయండి / Save</button>
-<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది.</p>
+<p class="small">గమనిక: ఈ సేవ్ ఈ మొబైల్‌లోనే ఉంటుంది. అందరికీ కనిపించాలంటే తర్వాత కోడ్‌లో నంబర్ పెట్టాలి.</p>
 </section>
+
 <footer><b id="bizName3">Sowkyatha Enterprises</b><br><br>
 <button class="btn" onclick="openAdmin()">Admin</button></footer>
+
 <script>
 let S=JSON.parse(localStorage.getItem('sowkyatha')||'{}');
 function apply(){
@@ -94,11 +105,11 @@ function apply(){
 }
 function openAdmin(){
  let p=prompt('Admin Password వేయండి');
- if(p==='sowkyatha79798'){admin.style.display='block';admin.scrollIntoView();}
+ if(p==='sowkyatha123'){admin.style.display='block';admin.scrollIntoView();}
  else alert('పాస్‌వర్డ్ తప్పు అండీ');
 }
 function saveAdmin(){
- S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value,photos:S.photos||[]};
+ S={name:aName.value,cc:aCC.value,email:aEmail.value,fb:aFB.value,yt:aYT.value,about:aAbout.value};
  localStorage.setItem('sowkyatha',JSON.stringify(S));apply();
  alert('సేవ్ అయింది అండీ ✅');
 }
@@ -113,24 +124,5 @@ function sendForm(type,p,mode){
  if(mode==='wa')location.href='https://wa.me/91'+cc+'?text='+encodeURIComponent(msg);
  else location.href='sms:+91'+cc+'?&body='+encodeURIComponent(msg);
 }
-function renderPhotos(){
- let ph=S.photos||[];
- photoGrid.innerHTML=ph.length?ph.map(x=>'<div class="card" style="padding:8px"><img src="'+x+'" style="width:100%;height:220px;object-fit:cover;border-radius:12px"></div>').join('')
- :'<div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div><div class="card" style="font-size:60px">📷<p class="small">మీ ఫోటో ఇక్కడ</p></div>';
-}
-function addPhotos(inp){
- [...inp.files].forEach(f=>{
-  let img=new Image(),url=URL.createObjectURL(f);
-  img.onload=()=>{
-   let c=document.createElement('canvas'),sc=Math.min(1,900/img.width);
-   c.width=img.width*sc;c.height=img.height*sc;
-   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   S.photos=S.photos||[];S.photos.push(c.toDataURL('image/jpeg',.72));
-   try{localStorage.setItem('sowkyatha',JSON.stringify(S));renderPhotos();alert('ఫొటో యాడ్ అయింది అండీ ✅');}
-   catch(e){alert('ఫొటోలు ఎక్కువ అయ్యాయి అండీ, కొన్ని తీసేయండి');}
-  };img.src=url;
- });
-}
-function clearPhotos(){if(confirm('ఫొటోలు అన్నీ తీసేయాలా అండీ?')){S.photos=[];localStorage.setItem('sowkyatha',JSON.stringify(S));renderPhotos();}}
-apply();renderPhotos();
+apply();
 </script></body></html>
